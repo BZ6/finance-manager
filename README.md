@@ -96,8 +96,6 @@ Budgets by category:
 | `server` | `storage` (JSON-файлы), `command` (`CommandProcessor`), `session` (`SessionManager`), `http` (`HttpApi`), `ServerMain` |
 | `client` | `TerminalClient` (цикл команд, локальные файлы), `ApiClient` (HTTP), `ClientMain` |
 
-Два jar собирает shade-плагин: в серверный не входит пакет `client`, в клиентский не входит `server`.
-
 Протокол (HTTP, JSON, только POST): `POST /session` возвращает токен, `POST /exec` принимает `{token, line, payload}` и возвращает `{output, ok, finished}`.
 
 Решения:
