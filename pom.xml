@@ -40,12 +40,12 @@
             <goals><goal>jar</goal></goals>
             <configuration>
               <classifier>server</classifier>
-              <excludes><exclude>shortener/client/**</exclude></excludes>
+              <excludes><exclude>fmanager/client/**</exclude></excludes>
               <archive>
                 <manifest>
                     <addClasspath>true</addClasspath>
                     <classpathPrefix>lib/</classpathPrefix>
-                    <mainClass>shortener.server.ServerMain</mainClass>
+                    <mainClass>fmanager.server.ServerMain</mainClass>
                 </manifest>
               </archive>
             </configuration>
@@ -56,17 +56,12 @@
             <goals><goal>jar</goal></goals>
             <configuration>
               <classifier>client</classifier>
-              <includes>
-                <include>shortener/client/**</include>
-                <include>shortener/common/**</include>
-                <include>shortener/infra/AppConfig.class</include>
-                <include>config.properties</include>
-              </includes>
+              <excludes><exclude>fmanager/server/**</exclude></excludes>
               <archive>
                 <manifest>
                     <addClasspath>true</addClasspath>
                     <classpathPrefix>lib/</classpathPrefix>
-                    <mainClass>client.ClientMain</mainClass>
+                    <mainClass>fmanager.client.ClientMain</mainClass>
                 </manifest>
               </archive>
             </configuration>
@@ -84,6 +79,20 @@
             <endWithNewline/>
           </java>
         </configuration>
+      </plugin>
+      <plugin>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <version>3.6.1</version>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals><goal>copy-dependencies</goal></goals>
+            <configuration>
+              <outputDirectory>${project.build.directory}/lib</outputDirectory>
+              <includeScope>runtime</includeScope>
+            </configuration>
+          </execution>
+        </executions>
       </plugin>
     </plugins>
   </build>
